@@ -167,6 +167,16 @@ body {
   }
 }
 
+.theme-doc-markdown img[src*='/media/catbee-container-studio/'] {
+  display: block;
+  width: 100%;
+  height: auto;
+  margin: 1.25rem 0 1.5rem;
+  border-radius: 12px;
+  border: 1px solid rgba(106, 79, 188, 0.28);
+  box-shadow: 0 12px 32px rgba(0, 0, 0, 0.22);
+}
+
 /* Media Queries */
 @media screen and (max-width: 768px) {
   .button {

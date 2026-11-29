@@ -70,6 +70,8 @@
 
 .heroCopy {
   max-width: 620px;
+  position: relative;
+  z-index: 30;
 }
 
 .eyebrow,
@@ -120,21 +122,43 @@
   margin: 0 0 1.8rem;
 }
 
-.heroActions,
+.heroActions {
+  display: inline-grid;
+  grid-template-columns: max-content max-content;
+  align-items: center;
+  gap: 0.85rem;
+  margin-top: 1.8rem;
+  max-width: 100%;
+
+  .downloadButtonGroup {
+    position: relative;
+    z-index: 20;
+  }
+}
+
 .downloadActions {
   display: flex;
   align-items: center;
   gap: 0.85rem;
   margin-top: 1.8rem;
-  flex-wrap: nowrap;
-
-  @media (max-width: 991px) {
-    flex-wrap: wrap;
-  }
+  flex-wrap: wrap;
 
   & > a,
   & > div {
     flex: 0 1 auto;
+  }
+}
+
+.docsHeroBtn {
+  grid-column: 1 / -1;
+  width: 100%;
+  height: 3.15rem;
+  min-height: 3.15rem;
+  max-height: 3.15rem;
+  background: color-mix(in srgb, var(--studio-accent) 7%, transparent);
+
+  &:hover {
+    background: color-mix(in srgb, var(--studio-accent) 13%, transparent);
   }
 }
 
