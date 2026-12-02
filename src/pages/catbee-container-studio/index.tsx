@@ -44,33 +44,33 @@ export const studioScreens: StudioScreen[] = [
     icon: 'view_in_ar',
     badge: 'Fleet Control',
     description:
-      'Monitor your active container ecosystem in a unified operational cockpit. Track fleet CPU and memory summaries, running and stopped badges, published port shortcuts, and collapsible Docker Compose groups with aggregate metrics and one-click start, stop, restart, or force recreate actions.',
+      'Monitor your active container ecosystem in a unified operational cockpit. Track fleet CPU and memory summaries, running and stopped badges, published port shortcuts, pinned priority containers, and collapsible Docker Compose groups with aggregate metrics and one-click start, stop, restart, or force recreate actions.',
     highlights: [
+      'Pin standalone or Compose containers to a top Pinned section (1-50 configurable limit)',
       'Docker Compose grouping with collapsible stacks and aggregate CPU / Memory metrics',
       'Live fleet header usage summaries with real-time Docker event updates',
       'Force recreate for individual containers, selected rows, or Compose groups',
       'Interactive published port pills with quick-launch browser links',
-      'Quick filters for running containers and Kubernetes-managed (k8s) nodes',
-      '10 toggleable columns (including PIDs, Disk, Network) with persistent widths'
+      'Quick filters for running, k8s-managed, and pinned containers'
     ]
   },
   {
     id: 'containers-logs',
     number: '02',
-    title: 'Real-Time Streaming Logs',
-    subtitle: 'Quick switcher sidebar, log Options menu, ANSI colors, and clickable links',
+    title: 'Real-Time Streaming & Pop-Out Logs',
+    subtitle: 'Pop-out log windows, structured JSON logs, quick switcher sidebar, and ANSI search',
     category: 'containers',
     categoryLabel: 'Containers',
     image: `${mediaPath}/2.containers-logs.png`,
     icon: 'terminal',
     badge: 'Live Logs',
     description:
-      'Stream live application stdout and stderr with virtualized scrolling in full ANSI color alongside the collapsible Container Quick Switcher sidebar. Search with regex, case-matching, whole-word, and match-isolation filters, configure Wrap lines, Local dates, and Tail lines under Options, and edit ports or restart policies from the unified header.',
+      'Stream live stdout and stderr with virtualized scrolling in full ANSI color alongside the Container Quick Switcher sidebar (pre-filled from list search with pinned containers on top). Toggle Structured logs for JSON lines, pop out logs into side-by-side windows with search and direct restart, or edit ports and restart policies from the header.',
     highlights: [
-      'Zero-lag ANSI log output with clickable hyperlinks and quick scroll buttons',
-      'Options menu for timestamps, Wrap lines, Local dates, and Tail lines (200–5,000)',
+      'Pop out container logs into dedicated windows with Ctrl/Cmd + F search and Restart',
+      'Options menu for timestamps, Wrap lines, Local dates, Structured logs, and Tail lines',
       'Instant regex (.*), case-sensitive (Aa), whole-word (W), and match-only filtering',
-      'Collapsible Container Quick Switcher sidebar with live status dots and counts',
+      'Collapsible Container Quick Switcher with pinned priority and list search sync',
       'Unified header with live restart policy dropdown and port mapping editor'
     ]
   },
@@ -130,7 +130,7 @@ export const studioScreens: StudioScreen[] = [
       'Integrated Monaco Editor for syntax-highlighted in-container viewing and Cancel/Save editing',
       'Breadcrumb path navigation, session-remembered folders, and Ctrl/Cmd + F filtering',
       'File permission modes (rwxr-xr-x), exact sizes, timestamps, and safe deletion',
-      '10 MB preview limit, binary file protection, and resizable split pane (25%–75%)',
+      '10 MB preview limit, binary file protection, and resizable split pane (25%-75%)',
       'Symlink recognition without following to prevent circular traversal loops'
     ]
   },
@@ -324,11 +324,11 @@ export const studioScreens: StudioScreen[] = [
     icon: 'analytics',
     badge: 'Global Stream',
     description:
-      'Aggregate and stream logs across all active containers into a unified virtualized timeline with selectable buffers up to 25,000 lines. Pick containers from the filter drawer, search with regex, case sensitivity, whole word, and match-only filtering, toggle Wrap lines or Local dates, and clear history per container.',
+      'Aggregate and stream logs across all active containers into a unified virtualized timeline with selectable buffers up to 25,000 lines. Pick containers from the filter drawer, toggle Structured logs for JSON entries (while Copy stays raw), search with regex or match-only filtering, and clear history per container.',
     highlights: [
-      'Configurable virtualized buffer (5,000–25,000 lines) with live Docker event sync',
+      'Configurable virtualized buffer (5,000-25,000 lines) with live Docker event sync',
+      'Optional Structured logs rendering for JSON objects with severity indicators',
       '16-color container badges for instant service identification across stacks',
-      'Container filter drawer with search, Select All/filtered, and persisted selection',
       'Search toolbar with Aa, W, regex (.*), Filter to matches only, and clickable links',
       'Options menu for timestamps, Wrap lines, Local dates, and persistent Clear Logs'
     ]
@@ -337,19 +337,19 @@ export const studioScreens: StudioScreen[] = [
     id: 'settings-general',
     number: '16',
     title: 'General Settings, Themes & Engine Modes',
-    subtitle: 'Instant keyword search, Day/Night themes, quick switcher, and engine discovery',
+    subtitle: 'Instant keyword search, Day/Night themes, pin limits, and engine discovery',
     category: 'settings',
     categoryLabel: 'Settings',
     image: `${mediaPath}/16.settings-general.png`,
     icon: 'tune',
     badge: 'General & Theme',
     description:
-      'Configure startup behavior, toggle the Container Quick Switcher sidebar, and choose between Day Theme or Night Theme with OS sync. Search across every setting and sub-tab instantly, pick CatBee Built-in, Auto (External First), or External Engine Only modes, and toggle optional tcp://localhost:2375 exposure.',
+      'Configure startup behavior, toggle the Container Quick Switcher sidebar, set Maximum pinned containers (1-50), and choose between Day Theme or Night Theme with OS sync. Search across every setting instantly and pick CatBee Built-in, Auto (External First), or External Engine Only modes.',
     highlights: [
       'Instant keyword search jumping directly to any setting across all categories',
+      'Configurable Maximum pinned containers (1-50) and Quick Switcher sidebar toggle',
       'Visual Day Theme and Night Theme previews with Sync with system or Manual control',
       'Engine mode selector: CatBee Built-in, Auto (External First), or External Engine Only',
-      'Start at login and Container Quick Switcher sidebar toggles',
       'Optional tcp://localhost:2375 daemon relay setting for legacy tools'
     ]
   },
@@ -377,14 +377,14 @@ export const studioScreens: StudioScreen[] = [
     id: 'settings-kubernetes',
     number: '18',
     title: 'Local Kubernetes (kind) Clusters',
-    subtitle: '1–8 node clusters, selectable versions, LoadBalancer support, and auto kubeconfig',
+    subtitle: '1-8 node clusters, selectable versions, LoadBalancer support, and auto kubeconfig',
     category: 'settings',
     categoryLabel: 'Settings',
     image: `${mediaPath}/18.settings-kubernetes.png`,
     icon: 'hub',
     badge: 'Kubernetes',
     description:
-      'Provision lightweight single-node or multi-node local Kubernetes clusters powered by kind directly inside Container Studio. Install the kind runtime in one click, pick Kubernetes versions (v1.29–v1.37), scale between 1 and 8 nodes, reset or stop clusters, and configure kubectl automatically.',
+      'Provision lightweight single-node or multi-node local Kubernetes clusters powered by kind directly inside Container Studio. Install the kind runtime in one click, pick Kubernetes versions (v1.29-v1.37), scale between 1 and 8 nodes, reset or stop clusters, and configure kubectl automatically.',
     highlights: [
       'One-click Kubernetes runtime (kind) install, start, stop, reset, and cancel',
       'Cluster Nodes slider from 1 control-plane node up to 8-node topologies',
@@ -424,7 +424,7 @@ export const studioScreens: StudioScreen[] = [
     icon: 'system_update',
     badge: 'Software Updates',
     description:
-      'Check for stable or pre-release updates inside Container Studio and track real-time download progress right from the footer bar. Read formatted GitHub release highlights in-app, inspect commits via Compare changes, and open bug reports or feature requests.',
+      'Check for stable or pre-release updates inside Container Studio and track real-time download progress right from the footer bar. Read GitHub release notes in the app, inspect commits via Compare changes, and open bug reports or feature requests.',
     highlights: [
       'Automatic channel-matched checks for Stable and Pre-release builds',
       'One-click download and restart-to-install on Windows (.exe) and Linux (.AppImage/.deb/.rpm)',
@@ -488,22 +488,22 @@ const bentoFeatures = [
   {
     span: 'col-span-1',
     kicker: 'Fleet Control',
-    title: 'Compose Stacks & Group Metrics',
+    title: 'Pinned Containers & Compose Stacks',
     description:
-      'Group containers by Docker Compose projects in collapsible cards with aggregate CPU & memory bars, coordinated start/stop/restart, bulk selection, and Compose-aware force recreation.',
-    badge: 'Compose Aware',
+      'Pin priority containers into a top Pinned section (with configurable 1-50 limit), auto-group Docker Compose stacks with aggregate CPU & memory bars, and run coordinated start/stop or Compose-aware force recreation.',
+    badge: 'Compose + Pins',
     image: `${mediaPath}/1.containers-list.png`,
-    tags: ['Compose Grouping', 'Aggregate Metrics', 'Force Recreate', '10 Custom Columns']
+    tags: ['Pinned Containers', 'Compose Grouping', 'Aggregate Metrics', 'Force Recreate']
   },
   {
     span: 'col-span-2',
     kicker: 'Fleet Observability',
-    title: 'Unified Multi-Container Global Logs',
+    title: 'Unified Logs, Pop-Outs & Structured JSON',
     description:
-      'Stream stdout and stderr across all active containers into a 25K-line virtualized timeline. Filter by container, search with regex or match-only isolation, toggle Wrap lines or Local dates, and click external links.',
+      'Stream stdout and stderr across containers in a 25K-line timeline or pop out per-container log windows side by side with search and restart. Toggle Structured logs to inspect JSON payloads cleanly while copying raw lines.',
     badge: 'Fleet-Wide Search',
     image: `${mediaPath}/15.global-logs.png`,
-    tags: ['25K Line Buffer', '16-Color Badges', 'Match Isolation', 'Local Dates']
+    tags: ['Pop-Out Windows', 'Structured Logs', '25K Line Buffer', 'Match Isolation']
   },
   {
     span: 'col-span-1',
@@ -518,12 +518,12 @@ const bentoFeatures = [
   {
     span: 'col-span-1',
     kicker: 'Local Orchestration',
-    title: '1–8 Node Local Kubernetes (kind)',
+    title: '1-8 Node Local Kubernetes (kind)',
     description:
       'Install kind and launch multi-node local Kubernetes clusters inside CatBee with selectable releases, LoadBalancer support via cloud-provider-kind, and automatic catbee-desktop kubeconfig setup.',
     badge: 'Built-in kind',
     image: `${mediaPath}/18.settings-kubernetes.png`,
-    tags: ['1–8 Cluster Nodes', 'Selectable Versions', 'Auto Kubeconfig', 'LoadBalancer Ready']
+    tags: ['1-8 Cluster Nodes', 'Selectable Versions', 'Auto Kubeconfig', 'LoadBalancer Ready']
   },
   {
     span: 'col-span-1',
@@ -1032,7 +1032,7 @@ export default function ContainerStudioPage(): ReactNode {
               <div className={styles.tickerText}>
                 <Heading as='h4'>Built-in Engine &amp; Kubernetes</Heading>
                 <p>
-                  Isolated WSL 2, Lima VM, or Rootless Docker engines plus local 1–8 node kind Kubernetes out of the
+                  Isolated WSL 2, Lima VM, or Rootless Docker engines plus local 1-8 node kind Kubernetes out of the
                   box.
                 </p>
               </div>
@@ -1363,7 +1363,7 @@ export default function ContainerStudioPage(): ReactNode {
                 </div>
                 <Heading as='h3'>Local Kubernetes (kind)</Heading>
                 <p>
-                  Launch 1–8 node Kubernetes clusters on the built-in engine with selectable versions, automatic
+                  Launch 1-8 node Kubernetes clusters on the built-in engine with selectable versions, automatic
                   kubeconfig setup, and LoadBalancer support via cloud-provider-kind.
                 </p>
               </div>

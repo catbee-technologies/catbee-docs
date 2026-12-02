@@ -27,11 +27,11 @@ Built with **Electron, TypeScript, Angular, and Dockerode**, Container Studio pa
 - **Bundled Docker CLI & Context Management**:
   - Automatically installs the standalone `docker` CLI into `~/.catbee/bin`, configures your shell `$PATH`, manages the `catbee-desktop` Docker context, and integrates cleanly with external Docker tools and SDKs.
 - **Complete Container & Compose Lifecycle**:
-  - Automatic Docker Compose project grouping with aggregate CPU, memory, Disk I/O, and Network I/O metrics, coordinated group actions, and Compose-aware or Engine-based **Force Recreate** with rollback protection.
+  - Pin important containers into a top **Pinned** section (with configurable limit from `1` to `50`), auto-group Docker Compose projects with aggregate CPU, memory, Disk I/O, and Network I/O metrics, run coordinated group actions, and perform Compose-aware or Engine-based **Force Recreate** with rollback protection.
 - **In-App Files Browser, Monaco Editor & PTY Terminal**:
   - Browse and edit files directly inside running containers and persistent Docker volumes using the integrated **Monaco Editor**, or open an interactive **xterm.js** shell with terminal search and auto-reconnect.
-- **Unified Global Logs & Real-Time Telemetry**:
-  - Stream live CPU, memory, network, and block I/O charts per container, and aggregate logs across all active containers with regex, case-sensitive, and whole-word search.
+- **Unified Global Logs, Pop-Out Windows & Real-Time Telemetry**:
+  - Stream live CPU, memory, network, and block I/O charts per container, pop out container logs into dedicated side-by-side windows, toggle optional **Structured logs** formatting for JSON lines, and aggregate logs across all active containers with regex, case-sensitive, and whole-word search.
 - **Enterprise Proxies, Certificates & Clean Teardown**:
   - Configure Engine and Container proxies, sync trusted Windows/macOS corporate Root CA certificates and `~/.docker/certs.d` registry certificates, inspect `daemon.json` and BuildKit builders, and perform a clean **Factory Reset & Teardown** from Settings or via CLI (`--factory-reset` / `--uninstall`).
 

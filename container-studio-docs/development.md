@@ -35,8 +35,8 @@ catbee-container-studio/
 │   │   ├── docker/               # Dockerode services, context manager, embedded drivers
 │   │   └── k8s/                  # kind cluster lifecycle manager
 │   └── preload.ts                # Context bridge API
-├── scripts/                      # Changelog, version bump, reset:env, CI engine tests
-├── tests/                        # Vitest backend unit tests
+├── scripts/                      # Changelog, docs screenshots, version bump, reset:env, CI engine tests
+├── tests/                        # Vitest main and frontend unit tests
 ├── electron-builder.config.mjs   # Windows, macOS, Linux packaging config
 └── vitest.config.mts             # Vitest test configuration
 ```
@@ -105,6 +105,20 @@ npm run reset:env -- --dry-run
 # Destructive: removes built-in engine, data, and app settings
 npm run reset:env
 ```
+
+### Documentation Screenshots
+
+With Chrome or Chromium installed, run the automated capture script (builds the main process and renderer automatically):
+
+```bash
+npm run screenshots:docs
+```
+
+This writes 32 numbered PNGs to `__screenshots__/docs` at 1920 × 1200 (`109.54%` zoom) using seeded Docker and Kubernetes fixtures:
+
+- Run `npm run screenshots:docs -- 3 12 21` to regenerate specific screenshots.
+- Set `DOCS_CHROME` to a custom Chrome/Chromium executable path.
+- Set `DOCS_CHROME_NO_SANDBOX=1` when running inside an isolated environment without Chrome sandboxing.
 
 ---
 

@@ -34,7 +34,7 @@ export class ContainerStudioConfig {
   static readonly DOCS_URL = '/catbee-container-studio/docs/';
   static readonly KUBERNETES_DOCS_URL = '/catbee-container-studio/docs/kubernetes';
 
-  static readonly DEFAULT_VERSION = 'v1.0.1';
+  static readonly DEFAULT_VERSION = 'v1.1.0';
 
   private static readonly DOWNLOAD_URL = `${this.GITHUB_URL}/releases/download`;
 
