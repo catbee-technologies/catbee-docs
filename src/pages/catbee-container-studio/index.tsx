@@ -637,30 +637,73 @@ export default function ContainerStudioPage(): ReactNode {
   }, [otherFormatsOpen]);
 
   useEffect(() => {
-    fetch('https://api.hprasath.com/v1/integrations/github/catbee-container-studio/releases')
-      .then(res => {
-        if (!res.ok) throw new Error('Failed to fetch release');
-        return res.json();
-      })
-      .then(({ data }) => {
-        if (data?.tag_name) {
-          setReleaseInfo({
-            version: data.tag_name,
-            publishedDate: data.published_at
-              ? new Date(data.published_at).toLocaleDateString('en-US', {
-                  year: 'numeric',
-                  month: 'short',
-                  day: 'numeric'
-                })
-              : undefined,
-            releaseUrl: data.html_url || ContainerStudioConfig.LATEST_RELEASE_URL,
-            loading: false
-          });
+    const controller = new AbortController();
+
+    interface ReleasePayload {
+      tag_name?: string;
+      published_at?: string;
+      html_url?: string;
+    }
+
+    const fetchJson = async <T,>(url: string, headers?: HeadersInit): Promise<T> => {
+      const res = await fetch(url, { signal: controller.signal, headers });
+      if (!res.ok) {
+        throw new Error(`Failed to fetch release: ${res.status}`);
+      }
+      return res.json() as Promise<T>;
+    };
+
+    const applyRelease = (data: ReleasePayload) => {
+      if (!controller.signal.aborted && data.tag_name) {
+        setReleaseInfo({
+          version: data.tag_name,
+          publishedDate: data.published_at
+            ? new Date(data.published_at).toLocaleDateString('en-US', {
+                year: 'numeric',
+                month: 'short',
+                day: 'numeric'
+              })
+            : undefined,
+          releaseUrl: data.html_url || ContainerStudioConfig.LATEST_RELEASE_URL,
+          loading: false
+        });
+      }
+    };
+
+    const loadLatestRelease = async () => {
+      try {
+        const primary = await fetchJson<{ data?: ReleasePayload }>(
+          'https://api.hprasath.com/v1/integrations/github/repos/catbee-technologies/catbee-container-studio/releases/latest'
+        );
+        if (primary?.data?.tag_name) {
+          applyRelease(primary.data);
+          return;
         }
-      })
-      .catch(() => {
+      } catch {
+        if (controller.signal.aborted) return;
+      }
+
+      try {
+        const githubRelease = await fetchJson<ReleasePayload>(
+          'https://api.github.com/repos/catbee-technologies/catbee-container-studio/releases/latest',
+          { Accept: 'application/vnd.github+json' }
+        );
+        if (githubRelease?.tag_name) {
+          applyRelease(githubRelease);
+          return;
+        }
+      } catch {
+        if (controller.signal.aborted) return;
+      }
+
+      if (!controller.signal.aborted) {
         setReleaseInfo(prev => ({ ...prev, loading: false }));
-      });
+      }
+    };
+
+    void loadLatestRelease();
+
+    return () => controller.abort();
   }, []);
 
   useEffect(() => {
