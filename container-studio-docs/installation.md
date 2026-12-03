@@ -97,7 +97,7 @@ CatBee's built-in engine on Linux runs **native rootless Docker** under your reg
 
 ## Software Updates
 
-Open **Settings -> Software updates** (or click the version badge in the bottom-right status bar) to check for updates and read release highlights directly from GitHub.
+Open **Settings -> Software updates** (or click the version badge in the bottom-right status bar) to check for updates and read GitHub release notes in the app. Release notes support GitHub alerts, tables, task lists, nested blockquotes, and links, and include contributor credits.
 
 ![CatBee Container Studio Software Updates](/media/catbee-container-studio/20.settings-updates.png)
 
