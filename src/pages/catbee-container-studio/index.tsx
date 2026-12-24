@@ -673,7 +673,7 @@ export default function ContainerStudioPage(): ReactNode {
     const loadLatestRelease = async () => {
       try {
         const primary = await fetchJson<{ data?: ReleasePayload }>(
-          'https://api.hprasath.com/v1/integrations/github/repos/catbee-technologies/catbee-container-studio/releases/latest'
+          'https://api.catbee.in/v1/integrations/github/repos/catbee-technologies/catbee-container-studio/releases/latest'
         );
         if (primary?.data?.tag_name) {
           applyRelease(primary.data);
