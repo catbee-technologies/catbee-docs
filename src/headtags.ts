@@ -3,7 +3,7 @@ import { HtmlTagObject } from '@docusaurus/types';
 const title = 'Catbee';
 const desc = 'Production-grade utility ecosystem for Angular and TypeScript applications. 25+ specialized utilities, complete SSR support, minimal dependencies.';
 const url = 'https://catbee.in';
-const faviconPath = 'media/favicon';
+const assetsUrl = 'https://assets.catbee.in';
 
 const headTags: HtmlTagObject[] = [
   /* Primary Meta Tags */
@@ -15,7 +15,7 @@ const headTags: HtmlTagObject[] = [
   { tagName: 'meta', attributes: { property: 'og:url', content: url } },
   { tagName: 'meta', attributes: { property: 'og:title', content: title } },
   { tagName: 'meta', attributes: { property: 'og:description', content: desc } },
-  { tagName: 'meta', attributes: { property: 'og:image', content: `${url}/${faviconPath}/favicon-512x512.png` } },
+  { tagName: 'meta', attributes: { property: 'og:image', content: `${assetsUrl}/favicons/transparent/favicon-512x512.png` } },
   { tagName: 'meta', attributes: { property: 'og:image:width', content: '512' } },
   { tagName: 'meta', attributes: { property: 'og:image:height', content: '512' } },
 
@@ -23,17 +23,17 @@ const headTags: HtmlTagObject[] = [
   { tagName: 'meta', attributes: { name: 'twitter:card', content: 'summary_large_image' } },
   { tagName: 'meta', attributes: { name: 'twitter:title', content: title } },
   { tagName: 'meta', attributes: { name: 'twitter:description', content: desc } },
-  { tagName: 'meta', attributes: { name: 'twitter:image', content: `${url}/${faviconPath}/favicon-512x512.png` } },
+  { tagName: 'meta', attributes: { name: 'twitter:image', content: `${assetsUrl}/favicons/transparent/favicon-512x512.png` } },
 
   /* Canonical Link */
   { tagName: 'link', attributes: { rel: 'canonical', href: url } },
 
   /* Favicons */
-  { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '16x16', href: `/${faviconPath}/favicon-16x16.png` } },
-  { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '32x32', href: `/${faviconPath}/favicon-32x32.png` } },
-  { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '48x48', href: `/${faviconPath}/favicon-48x48.png` } },
-  { tagName: 'link', attributes: { rel: 'icon', href: `/${faviconPath}/favicon.ico` } },
-  { tagName: 'link', attributes: { rel: 'apple-touch-icon', sizes: '180x180', href: `/${faviconPath}/apple-touch-icon.png` } },
+  { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '16x16', href: `${assetsUrl}/favicons/transparent/favicon-16x16.png` } },
+  { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '32x32', href: `${assetsUrl}/favicons/transparent/favicon-32x32.png` } },
+  { tagName: 'link', attributes: { rel: 'icon', type: 'image/png', sizes: '48x48', href: `${assetsUrl}/favicons/transparent/favicon-48x48.png` } },
+  { tagName: 'link', attributes: { rel: 'icon', href: `${assetsUrl}/favicons/transparent/favicon.ico` } },
+  { tagName: 'link', attributes: { rel: 'apple-touch-icon', sizes: '180x180', href: `${assetsUrl}/favicons/transparent/apple-touch-icon.png` } },
 
   /* PWA */
   { tagName: 'link', attributes: { rel: 'manifest', href: '/site.webmanifest' } },
