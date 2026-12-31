@@ -6,7 +6,8 @@ const navbar: DeepPartial<Navbar> = {
   title: 'CatBee',
   logo: {
     alt: 'Catbee Logo',
-    src: '/media/favicon/apple-touch-icon.png'
+    src: 'https://assets.catbee.in/favicons/light/favicon-192x192.png',
+    srcDark: 'https://assets.catbee.in/favicons/dark/favicon-192x192.png'
   },
   items: [
     {

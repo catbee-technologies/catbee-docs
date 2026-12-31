@@ -9,7 +9,7 @@ import footer from './src/footer';
 const config: Config = {
   title: 'CatBee',
   tagline: 'Production-Grade Utilities for Angular & TypeScript',
-  favicon: '/media/favicon/favicon.ico',
+  favicon: 'https://assets.catbee.in/favicons/transparent/favicon.ico',
   future: { v4: true },
   url: 'https://catbee.in',
   baseUrl: '/',
